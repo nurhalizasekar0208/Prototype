@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>K-Kolekt — Marketplace Photocard K-Pop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell auth-mode" id="app-shell">
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- SIDEBAR + MAIN CONTENT WRAPPER (desktop layout) -->
+  <div class="shell-body" id="shell-body">
+
+  <!-- ============================================ -->
+  <!-- SIDEBAR NAV (desktop/laptop, >= 900px) -->
+  <!-- ============================================ -->
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 200 200" class="sidebar-logo-svg">
+        <polygon points="100,30 150,60 150,120 100,150 50,120 50,60" fill="none" stroke="#F5A623" stroke-width="6"/>
+        <rect x="78" y="62" width="13" height="76" rx="4" fill="#FFFFFF"/>
+        <polygon points="91,98 130,62 148,62 109,98" fill="#FFFFFF"/>
+        <polygon points="91,103 148,140 130,140 91,108" fill="#FFFFFF"/>
+        <circle cx="142" cy="48" r="6" fill="#F5A623"/>
+        <circle cx="160" cy="68" r="4" fill="#9B8FFF"/>
+        <circle cx="62" cy="128" r="5" fill="#F5A623"/>
+      </svg>
+      <span class="sidebar-logo-text">K-Kolekt</span>
+    </div>
+
+    <div class="sidebar-nav-items">
+      <button class="sidebar-nav-item active" id="sidebar-nav-home" onclick="showScreen('layar-home')">
+        <span class="sidebar-nav-icon">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button class="sidebar-nav-item" id="sidebar-nav-cari" onclick="showScreen('layar-cari')">
+        <span class="sidebar-nav-icon">🔍</span>
+        <span>Cari</span>
+      </button>
+      <button class="sidebar-nav-item" id="sidebar-nav-wtt-center" onclick="showScreen('layar-wtt')">
+        <span class="sidebar-nav-icon">🔄</span>
+        <span>WTT</span>
+      </button>
+      <button class="sidebar-nav-item" id="sidebar-nav-order" onclick="showScreen('layar-tracking')">
+        <span class="sidebar-nav-icon">📦</span>
+        <span>Pesanan</span>
+      </button>
+      <button class="sidebar-nav-item" id="sidebar-nav-profil" onclick="goToProfilOrSellerDash()">
+        <span class="sidebar-nav-icon">👤</span>
+        <span>Profil</span>
+      </button>
+    </div>
+
+    <div class="sidebar-nav-bottom">
+      <button class="sidebar-nav-item" onclick="openNotifPanel()">
+        <span class="sidebar-nav-icon">🔔</span>
+        <span>Notifikasi</span>
+        <span class="sidebar-notif-dot" id="sidebar-notif-dot">3</span>
+      </button>
+      <button class="sidebar-nav-item" onclick="showScreen('layar-cart')">
+        <span class="sidebar-nav-icon">🛒</span>
+        <span>Keranjang</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- MAIN CONTENT (semua layar/screen ada di sini) -->
+  <!-- ============================================ -->
+  <div class="main-content" id="main-content">
+
+  <!-- ============================================ -->
+  <!-- LAYAR 0: SPLASH -->
+  <!-- ============================================ -->
+  <div class="screen active" id="layar-splash">
+    <div class="splash-wrap">
+      <div class="splash-logo-box">
+        <svg viewBox="0 0 200 200" class="splash-logo-svg">
+          <polygon points="100,30 150,60 150,120 100,150 50,120 50,60" fill="none" stroke="#F5A623" stroke-width="6"/>
+          <rect x="78" y="62" width="13" height="76" rx="4" fill="#FFFFFF"/>
+          <polygon points="91,98 130,62 148,62 109,98" fill="#FFFFFF"/>
+          <polygon points="91,103 148,140 130,140 91,108" fill="#FFFFFF"/>
+          <circle cx="142" cy="48" r="6" fill="#F5A623"/>
+          <circle cx="160" cy="68" r="4" fill="#9B8FFF"/>
+          <circle cx="62" cy="128" r="5" fill="#F5A623"/>
+        </svg>
+      </div>
+      <div class="splash-title">K-Kolekt</div>
+      <div class="splash-sub">Jual, Beli, dan Tukar dengan Aman</div>
+      <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 0A: WELCOME (logo besar sebelum auth) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-welcome">
+    <div class="welcome-wrap">
+      <div class="welcome-logo-box">
+        <svg viewBox="0 0 200 200" class="welcome-logo-svg">
+          <polygon points="100,30 150,60 150,120 100,150 50,120 50,60" fill="none" stroke="#F5A623" stroke-width="6"/>
+          <rect x="78" y="62" width="13" height="76" rx="4" fill="#FFFFFF"/>
+          <polygon points="91,98 130,62 148,62 109,98" fill="#FFFFFF"/>
+          <polygon points="91,103 148,140 130,140 91,108" fill="#FFFFFF"/>
+          <circle cx="142" cy="48" r="6" fill="#F5A623"/>
+          <circle cx="160" cy="68" r="4" fill="#9B8FFF"/>
+          <circle cx="62" cy="128" r="5" fill="#F5A623"/>
+        </svg>
+      </div>
+      <div class="welcome-title">K-Kolekt</div>
+      <div class="welcome-tagline">Platform Photocard K-Pop Indonesia</div>
+      <div class="welcome-desc">Jual, beli, dan tukar photocard dengan sistem escrow, verifikasi seller, dan deteksi palsu — supaya koleksimu selalu aman.</div>
+
+      <div class="welcome-features">
+        <div class="welcome-feat-item">
+          <span class="welcome-feat-icon">📈</span>
+          <span class="welcome-feat-text">Price Tracker</span>
+        </div>
+        <div class="welcome-feat-item">
+          <span class="welcome-feat-icon">🔒</span>
+          <span class="welcome-feat-text">Escrow Aman</span>
+        </div>
+        <div class="welcome-feat-item">
+          <span class="welcome-feat-icon">🔄</span>
+          <span class="welcome-feat-text">WTT Matchmaking</span>
+        </div>
+      </div>
+
+      <button class="btn-primary-full" onclick="showScreen('layar-login')">Masuk</button>
+      <button class="btn-secondary-full" style="margin-top:10px" onclick="showScreen('layar-register')">Buat Akun Baru</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 0B: LOGIN -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-login">
+    <div class="auth-header">
+      <button class="auth-back-btn" onclick="showScreen('layar-welcome')">‹</button>
+      <div class="auth-logo">✦ K-Kolekt</div>
+      <div class="auth-tagline">Masuk untuk lanjut jual, beli, dan tukar PC</div>
+    </div>
+
+    <div class="auth-body">
+      <div class="auth-title">Masuk ke Akun</div>
+      <div class="form-error-box" id="login-error-box" style="display:none"></div>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="login-email" placeholder="nama@email.com" oninput="validateLogin()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="login-password" placeholder="Masukkan password" oninput="validateLogin()">
+          <button class="toggle-pass" onclick="togglePassword('login-password', this)" type="button">👁️</button>
+        </div>
+      </div>
+
+      <div class="form-helper">
+        <span></span>
+        <span class="form-link" onclick="showScreen('layar-forgot')">Lupa Password?</span>
+      </div>
+
+      <button class="btn-primary-full" id="btn-login" disabled onclick="doLogin()">Masuk</button>
+
+      <div class="auth-divider"><span>atau</span></div>
+
+      <button class="btn-secondary-full" onclick="showToast('Login dengan Google segera hadir')">
+        <span>🔵</span> Lanjutkan dengan Google
+      </button>
+
+      <div class="auth-footer">
+        Belum punya akun? <span class="form-link" onclick="showScreen('layar-register')">Daftar di sini</span>
+      </div>
+
+      <div class="demo-hint">
+        💡 Demo: daftar akun baru dulu, lalu login pakai email & password yang sama
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 0C: REGISTER -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-register">
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('layar-welcome')">‹</button>
+      <div class="title">Buat Akun Baru</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="auth-body" style="padding-top:20px">
+
+      <div class="form-label" style="margin-bottom:10px">Daftar sebagai</div>
+      <div class="role-select">
+        <div class="role-card selected" id="role-buyer" onclick="selectRole('buyer')">
+          <span class="role-icon">🛍️</span>
+          <span class="role-name">Buyer</span>
+          <span class="role-desc">Jual & beli PC</span>
+        </div>
+        <div class="role-card" id="role-seller" onclick="selectRole('seller')">
+          <span class="role-icon">🏪</span>
+          <span class="role-name">Seller</span>
+          <span class="role-desc">Jual PC & buka toko</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" class="form-input" id="reg-name" placeholder="Masukkan nama lengkap" oninput="validateRegister()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="reg-email" placeholder="nama@email.com" oninput="validateRegister()">
+        <div class="form-error" id="reg-email-error"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nomor HP</label>
+        <input type="tel" class="form-input" id="reg-phone" placeholder="08xxxxxxxxxx" oninput="validateRegister()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="reg-password" placeholder="Min. 8 karakter" oninput="validateRegister()">
+          <button class="toggle-pass" onclick="togglePassword('reg-password', this)" type="button">👁️</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Konfirmasi Password</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="reg-password2" placeholder="Ulangi password" oninput="validateRegister()">
+          <button class="toggle-pass" onclick="togglePassword('reg-password2', this)" type="button">👁️</button>
+        </div>
+        <div class="form-error" id="reg-error"></div>
+      </div>
+
+      <div class="form-checkbox-row">
+        <input type="checkbox" id="reg-terms" onchange="validateRegister()">
+        <label for="reg-terms" class="form-checkbox-label">Saya setuju dengan <span class="form-link" onclick="showToast('Syarat & Ketentuan K-Kolekt')">Syarat & Ketentuan</span> K-Kolekt</label>
+      </div>
+
+      <button class="btn-primary-full" id="btn-register" disabled onclick="doRegister()">Daftar Sekarang</button>
+
+      <div class="auth-footer">
+        Sudah punya akun? <span class="form-link" onclick="showScreen('layar-login')">Masuk di sini</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 0D: REGISTER SUCCESS (harus login) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-register-success">
+    <div class="success-wrap">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Akun Berhasil Dibuat!</div>
+      <div class="success-desc" id="register-success-desc">Akun kamu sebagai Buyer sudah terdaftar. Silakan masuk menggunakan email dan password yang baru kamu daftarkan untuk mulai menjelajah K-Kolekt.</div>
+      <button class="btn-primary-full" onclick="goToLoginAfterRegister()">Masuk Sekarang →</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 0E: FORGOT PASSWORD -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-forgot">
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('layar-login')">‹</button>
+      <div class="title">Lupa Password</div>
+      <div class="title-space"></div>
+    </div>
+
+    <!-- Step 1: input email -->
+    <div class="auth-body forgot-step" id="forgot-step-1" style="padding-top:20px">
+      <div class="forgot-icon-box">🔑</div>
+      <div class="auth-title" style="text-align:center">Reset Password</div>
+      <p class="forgot-desc">Masukkan email akun K-Kolekt kamu. Kami akan kirim kode verifikasi 6 digit ke email tersebut.</p>
+
+      <div class="form-group">
+        <label class="form-label">Email Terdaftar</label>
+        <input type="email" class="form-input" id="forgot-email" placeholder="nama@email.com" oninput="validateForgotEmail()">
+        <div class="form-error" id="forgot-email-error"></div>
+      </div>
+
+      <button class="btn-primary-full" id="btn-forgot-send" disabled onclick="sendResetCode()">Kirim Kode Verifikasi</button>
+    </div>
+
+    <!-- Step 2: OTP -->
+    <div class="auth-body forgot-step" id="forgot-step-2" style="display:none;padding-top:20px">
+      <div class="forgot-icon-box">📩</div>
+      <div class="auth-title" style="text-align:center">Masukkan Kode OTP</div>
+      <p class="forgot-desc">Kode verifikasi 6 digit telah dikirim ke <strong id="forgot-email-display"></strong> (simulasi demo, kode: <strong>123456</strong>)</p>
+
+      <div class="otp-row">
+        <input type="text" maxlength="1" class="otp-input" oninput="otpMove(this,0)">
+        <input type="text" maxlength="1" class="otp-input" oninput="otpMove(this,1)">
+        <input type="text" maxlength="1" class="otp-input" oninput="otpMove(this,2)">
+        <input type="text" maxlength="1" class="otp-input" oninput="otpMove(this,3)">
+        <input type="text" maxlength="1" class="otp-input" oninput="otpMove(this,4)">
+        <input type="text" maxlength="1" class="otp-input" oninput="otpMove(this,5)">
+      </div>
+      <div class="form-error" id="otp-error" style="text-align:center"></div>
+
+      <button class="btn-primary-full" onclick="verifyOtp()">Verifikasi Kode</button>
+      <div class="auth-footer">Tidak menerima kode? <span class="form-link" onclick="showToast('Kode verifikasi baru telah dikirim ulang')">Kirim Ulang</span></div>
+    </div>
+
+    <!-- Step 3: new password -->
+    <div class="auth-body forgot-step" id="forgot-step-3" style="display:none;padding-top:20px">
+      <div class="forgot-icon-box">🔒</div>
+      <div class="auth-title" style="text-align:center">Buat Password Baru</div>
+      <p class="forgot-desc">Password baru harus berbeda dari password sebelumnya, minimal 8 karakter.</p>
+
+      <div class="form-group">
+        <label class="form-label">Password Baru</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="forgot-newpass" placeholder="Min. 8 karakter" oninput="validateNewPass()">
+          <button class="toggle-pass" onclick="togglePassword('forgot-newpass', this)" type="button">👁️</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Konfirmasi Password Baru</label>
+        <div class="password-wrap">
+          <input type="password" class="form-input" id="forgot-newpass2" placeholder="Ulangi password baru" oninput="validateNewPass()">
+          <button class="toggle-pass" onclick="togglePassword('forgot-newpass2', this)" type="button">👁️</button>
+        </div>
+        <div class="form-error" id="forgot-newpass-error"></div>
+      </div>
+
+      <button class="btn-primary-full" id="btn-reset-final" disabled onclick="resetPasswordFinal()">Simpan Password Baru</button>
+    </div>
+
+    <!-- Step 4: success -->
+    <div class="auth-body forgot-step" id="forgot-step-4" style="display:none;padding-top:60px;text-align:center">
+      <div class="success-icon" style="margin:0 auto 20px">✓</div>
+      <div class="auth-title" style="text-align:center">Password Berhasil Diubah!</div>
+      <p class="forgot-desc">Silakan masuk kembali menggunakan password barumu.</p>
+      <button class="btn-primary-full" onclick="showScreen('layar-login')">Kembali ke Login</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- NOTIFICATION PANEL (overlay) -->
+  <!-- ============================================ -->
+  <div class="overlay-panel" id="notif-panel">
+    <div class="overlay-backdrop" onclick="closeNotifPanel()"></div>
+    <div class="overlay-sheet">
+      <div class="overlay-sheet-header">
+        <span class="overlay-sheet-title">Notifikasi</span>
+        <button class="overlay-close-btn" onclick="closeNotifPanel()">✕</button>
+      </div>
+      <div class="overlay-sheet-body" id="notif-list">
+        <!-- diisi via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BOTTOM NAV (mobile/HP, < 900px, Indonesia konsisten) -->
+  <!-- ============================================ -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="showScreen('layar-home')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Beranda</span>
+    </button>
+    <button class="nav-item" id="nav-cari" onclick="showScreen('layar-cari')">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-label">Cari</span>
+    </button>
+    <button class="nav-center" onclick="showScreen('layar-wtt')">
+      <div class="nav-center-circle">🔄</div>
+      <span class="nav-label">WTT</span>
+    </button>
+    <button class="nav-item" id="nav-order" onclick="showScreen('layar-tracking')">
+      <span class="nav-icon">📦</span>
+      <span class="nav-label">Pesanan</span>
+    </button>
+    <button class="nav-item" id="nav-profil" onclick="goToProfilOrSellerDash()">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Profil</span>
+    </button>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 1: HOME -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-home">
+
+    <div class="app-header">
+      <span class="logo">✦ K-Kolekt</span>
+      <div class="header-icons">
+        <button class="icon-btn" id="notif-bell-btn" onclick="openNotifPanel()">
+          🔔
+          <span class="notif-dot" id="notif-dot">3</span>
+        </button>
+        <button class="icon-btn" onclick="showScreen('layar-profil')">👤</button>
+      </div>
+    </div>
+
+    <div class="search-bar" onclick="goToSearchScreen()">
+      <span style="font-size:16px;color:#666">🔍</span>
+      <span class="search-bar-placeholder">Cari PC, idol, atau seller...</span>
+    </div>
+
+    <div class="filter-row" id="home-filter-row">
+      <button class="chip active" data-group="Semua">Semua</button>
+      <button class="chip" data-group="BTS">BTS</button>
+      <button class="chip" data-group="aespa">aespa</button>
+      <button class="chip" data-group="NewJeans">NewJeans</button>
+      <button class="chip" data-group="SEVENTEEN">SEVENTEEN</button>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title">🔥 PC Trending Hari Ini</span>
+      <span class="see-all" onclick="showScreen('layar-trending')">Lihat Semua →</span>
+    </div>
+
+    <div class="pc-grid" id="home-pc-grid">
+      <!-- diisi via JS dari product-data.js -->
+    </div>
+
+    <!-- WTT Section -->
+    <div class="wtt-section">
+      <div class="wtt-header">
+        <span class="wtt-title">🔄 WTT Match Untukmu!</span>
+        <span class="badge-match">2 Match</span>
+      </div>
+      <div class="wtt-mini-card">
+        <div class="wtt-side">
+          <div class="wtt-label">Kamu punya:</div>
+          <div class="wtt-pc">Jimin BTS</div>
+        </div>
+        <div class="wtt-arrow">↔️</div>
+        <div class="wtt-side" style="text-align:right">
+          <div class="wtt-label">Cari:</div>
+          <div class="wtt-pc">Karina aespa</div>
+        </div>
+      </div>
+      <button class="wtt-btn" onclick="showScreen('layar-wtt')">Lihat Match →</button>
+      <div style="clear:both"></div>
+    </div>
+
+  </div><!-- end layar-home -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 1B: CARI (search dengan hasil & gambar) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-cari">
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('layar-home')">‹</button>
+      <div class="search-bar-active">
+        <span style="font-size:15px;color:#666">🔍</span>
+        <input type="text" id="cari-input" placeholder="Cari PC, idol, atau seller..." oninput="runSearch()" autofocus>
+        <span class="search-clear-x" onclick="clearSearch()" id="search-clear-x" style="display:none">✕</span>
+      </div>
+    </div>
+
+    <div class="filter-row" id="cari-filter-row">
+      <button class="chip active" data-group="Semua">Semua</button>
+      <button class="chip" data-group="BTS">BTS</button>
+      <button class="chip" data-group="aespa">aespa</button>
+      <button class="chip" data-group="NewJeans">NewJeans</button>
+      <button class="chip" data-group="SEVENTEEN">SEVENTEEN</button>
+    </div>
+
+    <div class="search-result-info" id="search-result-info">Ketik kata kunci atau pilih grup untuk mulai mencari</div>
+
+    <div class="pc-grid" id="search-pc-grid"></div>
+
+    <div class="search-empty" id="search-empty" style="display:none">
+      <div class="search-empty-icon">🔎</div>
+      <div class="search-empty-title">Tidak ditemukan</div>
+      <div class="search-empty-desc">Coba kata kunci lain atau pilih grup berbeda</div>
+    </div>
+  </div><!-- end layar-cari -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 1C: LIHAT SEMUA TRENDING -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-trending">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">PC Trending Hari Ini</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="trending-sub">🔥 Diurutkan berdasarkan volume transaksi tertinggi minggu ini</div>
+    <div class="pc-grid" id="trending-pc-grid" style="padding-top:4px"></div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 1D: SETUP PIN PEMBAYARAN -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-setup-pin">
+    <div class="page-header">
+      <button class="back-btn" onclick="skipPinSetup()">‹</button>
+      <div class="title">Buat PIN Pembayaran</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:24px;text-align:center">
+      <div class="forgot-icon-box">🔐</div>
+      <div class="auth-title" style="text-align:center">Amankan Transaksimu</div>
+      <p class="forgot-desc">Buat PIN 6 digit untuk konfirmasi setiap pembayaran di K-Kolekt. PIN ini hanya kamu yang tahu, jangan bagikan ke siapapun.</p>
+
+      <div class="pin-step" id="pin-create-step">
+        <div class="pin-step-label" id="pin-label-1">Masukkan PIN baru (6 digit)</div>
+        <div class="otp-row">
+          <input type="password" maxlength="1" class="otp-input pin-digit" inputmode="numeric" oninput="pinMove(this,0,'create')">
+          <input type="password" maxlength="1" class="otp-input pin-digit" inputmode="numeric" oninput="pinMove(this,1,'create')">
+          <input type="password" maxlength="1" class="otp-input pin-digit" inputmode="numeric" oninput="pinMove(this,2,'create')">
+          <input type="password" maxlength="1" class="otp-input pin-digit" inputmode="numeric" oninput="pinMove(this,3,'create')">
+          <input type="password" maxlength="1" class="otp-input pin-digit" inputmode="numeric" oninput="pinMove(this,4,'create')">
+          <input type="password" maxlength="1" class="otp-input pin-digit" inputmode="numeric" oninput="pinMove(this,5,'create')">
+        </div>
+      </div>
+
+      <div class="pin-step" id="pin-confirm-step" style="display:none">
+        <div class="pin-step-label">Ulangi PIN yang sama</div>
+        <div class="otp-row">
+          <input type="password" maxlength="1" class="otp-input pin-digit-confirm" inputmode="numeric" oninput="pinMove(this,0,'confirm')">
+          <input type="password" maxlength="1" class="otp-input pin-digit-confirm" inputmode="numeric" oninput="pinMove(this,1,'confirm')">
+          <input type="password" maxlength="1" class="otp-input pin-digit-confirm" inputmode="numeric" oninput="pinMove(this,2,'confirm')">
+          <input type="password" maxlength="1" class="otp-input pin-digit-confirm" inputmode="numeric" oninput="pinMove(this,3,'confirm')">
+          <input type="password" maxlength="1" class="otp-input pin-digit-confirm" inputmode="numeric" oninput="pinMove(this,4,'confirm')">
+          <input type="password" maxlength="1" class="otp-input pin-digit-confirm" inputmode="numeric" oninput="pinMove(this,5,'confirm')">
+        </div>
+      </div>
+
+      <div class="form-error" id="pin-setup-error" style="text-align:center;margin-bottom:10px"></div>
+
+      <span class="form-link" onclick="skipPinSetup()" style="display:block;margin-top:18px;font-size:12.5px">Lewati, buat nanti saja</span>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 2: DETAIL PC -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-detail">
+
+    <div class="video-area" style="flex-shrink:0">
+      <div class="video-overlay-header">
+        <button class="overlay-btn" onclick="goBack()">‹</button>
+        <div style="display:flex;gap:8px">
+          <button class="overlay-btn" id="fav-btn" onclick="toggleFavorite()">🤍</button>
+          <button class="overlay-btn" onclick="showToast('Link produk disalin ke clipboard')">↗️</button>
+        </div>
+      </div>
+      <div class="video-play-center">
+        <div class="play-circle" onclick="openVideoCondiModal(currentPC)"><span>▶️</span></div>
+        <p>Tap untuk lihat<br>video kondisi</p>
+      </div>
+      <div class="watermark-badge" id="detail-watermark">@bts.collector • 09 Jun 2026 14:32 • #KC-00142</div>
+      <div class="verified-badge">✓ VIDEO TERVERIFIKASI</div>
+    </div>
+
+    <div class="detail-content" style="flex:1;overflow-y:auto">
+
+      <div class="pc-category" id="detail-category">BTS • Map of the Soul: 7</div>
+      <div class="pc-detail-name">
+        <span id="detail-name">Jimin — Soundwave ver.</span>
+        <span class="badge-inline" id="detail-kondisi-badge">MINT</span>
+      </div>
+      <div class="pc-detail-price" id="detail-price">Rp 145.000</div>
+
+      <div class="info-card">
+        <div class="info-card-title">📈 Price Tracker</div>
+        <div class="price-tabs">
+          <button class="price-tab active" onclick="setTab(this)">7H</button>
+          <button class="price-tab" onclick="setTab(this)">30H</button>
+          <button class="price-tab" onclick="setTab(this)">3B</button>
+        </div>
+        <svg class="chart-area" viewBox="0 0 340 80" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4A3AB5" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#4A3AB5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polygon id="chart-polygon" points="0,60 50,45 100,55 150,30 200,40 250,20 300,35 340,25 340,80 0,80" fill="url(#chartFill)"/>
+          <polyline id="chart-polyline" points="0,60 50,45 100,55 150,30 200,40 250,20 300,35 340,25" fill="none" stroke="#4A3AB5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="340" cy="25" r="4" fill="#4A3AB5"/>
+        </svg>
+        <div class="insight-row">
+          <div class="insight-col">
+            <div class="insight-label">Terendah</div>
+            <div class="insight-val" style="color:#10B981" id="insight-low">Rp 118.000</div>
+          </div>
+          <div class="insight-col">
+            <div class="insight-label">Rata-rata</div>
+            <div class="insight-val" style="color:#4A3AB5" id="insight-avg">Rp 142.000</div>
+          </div>
+          <div class="insight-col">
+            <div class="insight-label">Tertinggi</div>
+            <div class="insight-val" style="color:#EF4444" id="insight-high">Rp 175.000</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <span class="price-status-chip">✓ Harga Saat Ini: WAJAR</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="seller-info-row">
+          <div class="seller-avatar-lg" onclick="openSellerProfile()" style="cursor:pointer" id="detail-seller-avatar">BC</div>
+          <div class="seller-info-mid">
+            <div class="seller-username" id="detail-seller-username">@bts.collector</div>
+            <div><span class="badge-trusted" id="detail-seller-badge">Trusted ⭐</span></div>
+            <div class="seller-meta" id="detail-seller-meta">⭐ 4.9 &nbsp;•&nbsp; 87 transaksi &nbsp;•&nbsp; &lt; 1 jam</div>
+          </div>
+          <div class="seller-status">🟢 Aktif</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">Detail Photocard</div>
+        <div class="detail-table" id="detail-table-body">
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-row-title">
+          <span class="info-card-title" style="margin-bottom:0">⭐ Ulasan untuk PC ini</span>
+          <span class="see-all" onclick="openReviewsForCurrentPC()" id="detail-review-count">Lihat semua →</span>
+        </div>
+        <div id="detail-review-preview"></div>
+      </div>
+
+    </div>
+
+    <div class="sticky-bottom">
+      <div class="escrow-note">🔒 Dilindungi Escrow K-Kolekt</div>
+      <div class="action-btns">
+        <button class="btn-chat" onclick="openChat()">💬 Chat</button>
+        <button class="btn-cart" onclick="addToCart()">🛒</button>
+        <button class="btn-buy" onclick="buyNow()">Beli Sekarang →</button>
+      </div>
+    </div>
+
+  </div><!-- end layar-detail -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 2B: CHAT (per-seller, dinamis) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-chat">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="chat-header-info" id="chat-header-info" onclick="openSellerProfile()" style="cursor:pointer">
+        <div class="chat-header-avatar" id="chat-avatar">BC</div>
+        <div>
+          <div class="chat-header-name" id="chat-username">@bts.collector</div>
+          <div class="chat-header-status">🟢 Aktif sekarang</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-body" id="chat-body">
+    </div>
+
+    <div class="chat-input-bar">
+      <input type="text" class="chat-input" id="chat-input" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+      <button class="chat-send-btn" onclick="sendChatMessage()">➤</button>
+    </div>
+  </div><!-- end layar-chat -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 2C: FAVORIT -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-favorit">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">PC Favorit</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="pc-grid" id="favorit-pc-grid" style="padding-top:14px"></div>
+    <div class="search-empty" id="favorit-empty" style="display:none">
+      <div class="search-empty-icon">🤍</div>
+      <div class="search-empty-title">Belum ada favorit</div>
+      <div class="search-empty-desc">Tap ikon hati di halaman detail PC untuk menyimpannya di sini</div>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 2D: KERANJANG (CART) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-cart">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Keranjang</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div id="cart-list" style="flex-shrink:0"></div>
+
+    <div class="search-empty" id="cart-empty" style="display:none">
+      <div class="search-empty-icon">🛒</div>
+      <div class="search-empty-title">Keranjang kosong</div>
+      <div class="search-empty-desc">Yuk cari photocard favoritmu dan tambahkan ke keranjang</div>
+      <button class="btn-secondary-full" style="margin-top:18px;max-width:220px" onclick="showScreen('layar-home')">Mulai Belanja</button>
+    </div>
+
+    <div class="sticky-bottom" id="cart-sticky-bottom" style="display:none">
+      <div class="cart-total-row">
+        <span>Total (<span id="cart-total-count">0</span> item)</span>
+        <span class="cart-total-amount" id="cart-total-amount">Rp 0</span>
+      </div>
+      <button class="btn-buy" style="width:100%" onclick="checkoutFromCart()">Checkout Sekarang →</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 3: CHECKOUT -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-checkout">
+
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Konfirmasi Pembayaran</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="timer-bar">
+      <span class="timer-label">⏳ Selesaikan pembayaran dalam</span>
+      <span class="timer-value" id="timer-display">01:47:23</span>
+    </div>
+
+    <div class="checkout-section">
+      <div class="checkout-title" id="checkout-order-title">Ringkasan Order</div>
+      <div id="checkout-items-list"></div>
+    </div>
+
+    <div class="checkout-section" style="margin-top:0">
+      <div class="checkout-title">Rincian Biaya</div>
+      <div class="cost-row">
+        <span class="cost-label">Subtotal Harga PC</span>
+        <span class="cost-value" id="cost-harga">Rp 145.000</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Biaya Layanan (4%)</span>
+        <span class="cost-value" id="cost-layanan">Rp 5.800</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Ongkos Kirim (SiCepat)</span>
+        <span class="cost-value" id="cost-ongkir">Rp 12.000</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Proteksi Pengiriman <small>(opsional)</small></span>
+        <span class="cost-value" style="display:flex;align-items:center;gap:8px">
+          <label class="toggle-switch">
+            <input type="checkbox" checked id="protect-toggle" onchange="recalcTotal()">
+            <span class="toggle-slider"></span>
+          </label>
+          Rp 4.000
+        </span>
+      </div>
+      <div style="border-top:2px solid var(--border);margin-top:4px"></div>
+      <div class="cost-total-row">
+        <span class="cost-total-label">Total Pembayaran</span>
+        <span class="cost-total-value" id="cost-total">Rp 166.800</span>
+      </div>
+    </div>
+
+    <div class="escrow-info-box">
+      <span class="escrow-info-icon">🔒</span>
+      <div>
+        <div class="escrow-info-title">Dana Kamu Aman</div>
+        <div class="escrow-info-desc">Dana kamu disimpan di escrow K-Kolekt dan hanya akan cair ke seller setelah kamu konfirmasi barang diterima.</div>
+      </div>
+    </div>
+
+    <div class="checkout-section" style="margin-top:0">
+      <div class="checkout-title">Metode Pembayaran</div>
+      <div class="payment-grid" id="payment-grid-ewallet">
+        <div class="payment-opt selected" data-method="GoPay" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-gopay">G</span>
+          <span class="payment-name">GoPay</span>
+          <span class="payment-check">✓</span>
+        </div>
+        <div class="payment-opt" data-method="OVO" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-ovo">O</span>
+          <span class="payment-name">OVO</span>
+        </div>
+        <div class="payment-opt" data-method="DANA" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-dana">D</span>
+          <span class="payment-name">DANA</span>
+        </div>
+        <div class="payment-opt" data-method="ShopeePay" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-shopeepay">S</span>
+          <span class="payment-name">ShopeePay</span>
+        </div>
+      </div>
+
+      <div class="payment-bank-toggle" onclick="toggleBankList()">
+        <span class="payment-icon payment-icon-bank">🏦</span>
+        <span class="payment-name" style="flex:1">Transfer Bank</span>
+        <span class="accordion-icon" id="bank-toggle-icon">▼</span>
+      </div>
+      <div class="bank-list" id="bank-list" style="display:none">
+        <div class="payment-opt bank-opt" data-method="BCA" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-bca">BCA</span>
+          <span class="payment-name">Bank BCA</span>
+        </div>
+        <div class="payment-opt bank-opt" data-method="Mandiri" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-mandiri">M</span>
+          <span class="payment-name">Bank Mandiri</span>
+        </div>
+        <div class="payment-opt bank-opt" data-method="BNI" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-bni">BNI</span>
+          <span class="payment-name">Bank BNI</span>
+        </div>
+        <div class="payment-opt bank-opt" data-method="BRI" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-bri">BRI</span>
+          <span class="payment-name">Bank BRI</span>
+        </div>
+        <div class="payment-opt bank-opt" data-method="Permata" onclick="selectPayment(this)">
+          <span class="payment-icon payment-icon-permata">P</span>
+          <span class="payment-name">Bank Permata</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:12px 16px 16px;background:white;flex-shrink:0">
+      <button class="btn-pay" onclick="proceedToPinConfirm()">Bayar & Konfirmasi Order →</button>
+    </div>
+
+  </div><!-- end layar-checkout -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 3A: KONFIRMASI PIN PEMBAYARAN -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-pin-confirm">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Konfirmasi PIN</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:30px;text-align:center">
+      <div class="forgot-icon-box">🔐</div>
+      <div class="auth-title" style="text-align:center">Masukkan PIN Pembayaran</div>
+      <p class="forgot-desc">Total pembayaran <strong id="pin-confirm-total">Rp 166.800</strong><br>Masukkan 6 digit PIN untuk melanjutkan transaksi</p>
+
+      <div class="otp-row">
+        <input type="password" maxlength="1" class="otp-input pay-pin-digit" inputmode="numeric" oninput="payPinMove(this,0)">
+        <input type="password" maxlength="1" class="otp-input pay-pin-digit" inputmode="numeric" oninput="payPinMove(this,1)">
+        <input type="password" maxlength="1" class="otp-input pay-pin-digit" inputmode="numeric" oninput="payPinMove(this,2)">
+        <input type="password" maxlength="1" class="otp-input pay-pin-digit" inputmode="numeric" oninput="payPinMove(this,3)">
+        <input type="password" maxlength="1" class="otp-input pay-pin-digit" inputmode="numeric" oninput="payPinMove(this,4)">
+        <input type="password" maxlength="1" class="otp-input pay-pin-digit" inputmode="numeric" oninput="payPinMove(this,5)">
+      </div>
+      <div class="form-error" id="pay-pin-error" style="text-align:center"></div>
+
+      <span class="form-link" style="display:block;margin-top:18px;font-size:12.5px" onclick="showToast('Hubungi CS K-Kolekt untuk reset PIN')">Lupa PIN?</span>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 3B: PAYMENT SUCCESS -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-success">
+    <div class="success-wrap">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Pembayaran Berhasil!</div>
+      <div class="success-desc">Dana kamu sudah terkunci di escrow K-Kolekt. Seller akan segera memproses pesananmu.</div>
+      <button class="btn-primary-full" onclick="showScreen('layar-tracking')">Lacak Pesanan →</button>
+      <button class="btn-secondary-full" style="margin-top:10px" onclick="showScreen('layar-home')">Kembali ke Beranda</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 4: TRACKING -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-tracking">
+
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Lacak Paket</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="tracking-card">
+      <div class="tracking-live-badge"><span class="live-dot"></span> LIVE TRACKING</div>
+      <div class="tracking-courier">SiCepat &nbsp;•&nbsp; 000912345678</div>
+      <div class="tracking-status" id="tracking-status-text">📦 Dalam Perjalanan</div>
+      <div class="tracking-eta" id="tracking-eta-text">Diperkirakan tiba Rabu, 11 Jun 2026</div>
+      <div class="tracking-progress-bar">
+        <div class="tracking-progress-fill" id="tracking-progress-fill"></div>
+      </div>
+      <div class="tracking-progress-label"><span id="tracking-progress-pct">65</span>% perjalanan selesai</div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-title">Riwayat Pengiriman</div>
+      <div id="timeline-steps-container"></div>
+    </div>
+
+    <div class="escrow-strip">
+      <span style="font-size:16px">🔒</span>
+      <div class="escrow-strip-text">Dana escrow Rp 166.800 terlindungi hingga kamu konfirmasi terima barang</div>
+    </div>
+
+    <button class="btn-confirm-disabled" id="btn-confirm-terima" onclick="confirmTerima()">Konfirmasi Terima (Belum Aktif)</button>
+    <div class="confirm-note" id="confirm-note-text">Tombol aktif setelah paket terkirim</div>
+
+  </div><!-- end layar-tracking -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 4B: RATING & ULASAN -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-rating">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Beri Penilaian</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:20px">
+      <div class="rating-product-card" id="rating-product-card"></div>
+
+      <div class="rating-stars-label">Bagaimana kondisi & kualitas PC ini?</div>
+      <div class="rating-stars-row" id="rating-stars-row">
+        <span class="rating-star" data-val="1" onclick="setRatingStar(1)">☆</span>
+        <span class="rating-star" data-val="2" onclick="setRatingStar(2)">☆</span>
+        <span class="rating-star" data-val="3" onclick="setRatingStar(3)">☆</span>
+        <span class="rating-star" data-val="4" onclick="setRatingStar(4)">☆</span>
+        <span class="rating-star" data-val="5" onclick="setRatingStar(5)">☆</span>
+      </div>
+      <div class="rating-stars-hint" id="rating-stars-hint">Tap bintang untuk menilai</div>
+
+      <div class="form-group" style="margin-top:20px">
+        <label class="form-label">Tulis Ulasan (opsional)</label>
+        <textarea class="form-textarea" id="rating-text" placeholder="Ceritakan pengalamanmu dengan PC dan seller ini..."></textarea>
+      </div>
+
+      <button class="btn-primary-full" id="btn-submit-rating" onclick="submitRating()">Kirim Penilaian</button>
+      <button class="btn-secondary-full" style="margin-top:10px" onclick="showScreen('layar-home')">Lewati</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 5: WTT -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-wtt">
+
+    <div class="wtt-page-header">
+      <div class="wtt-page-title">🔄 WTT — Want to Trade</div>
+      <div class="wtt-page-sub">Tukar PC-mu dengan aman via escrow</div>
+    </div>
+
+    <div class="wtt-profile-card">
+      <div class="wtt-profile-label">WTT Profile Kamu</div>
+      <div class="wtt-profile-body">
+        <div class="wtt-profile-side">
+          <div class="wtt-profile-sublabel">Kamu punya:</div>
+          <div class="wtt-profile-name" id="wtt-my-have">Jimin BTS<br>Soundwave ver.</div>
+          <span class="badge-kondisi" style="background:#10B981;position:static;display:inline-block;margin-top:4px;font-size:10px">MINT</span>
+        </div>
+        <div class="wtt-arrow-big">⇄</div>
+        <div class="wtt-profile-side" style="text-align:right">
+          <div class="wtt-profile-sublabel">Kamu cari:</div>
+          <div class="wtt-profile-name" id="wtt-my-want">Karina aespa<br>Drama ver.</div>
+          <span class="badge-any">Any cond.</span>
+        </div>
+      </div>
+      <button class="btn-edit-profile" onclick="showScreen('layar-edit-wtt')">✏️ Edit Profile</button>
+    </div>
+
+    <div class="match-header-row">
+      <span class="match-title">🎉 Match Ditemukan!</span>
+      <span class="badge-count">2 Match</span>
+    </div>
+
+    <div class="match-card">
+      <div class="match-card-header">
+        <div class="match-avatar grad-karina">AF</div>
+        <div class="match-user-info">
+          <div class="match-username">@aespa.fan.id</div>
+          <div class="match-meta">
+            <span class="badge-trusted" style="font-size:10px">Verified ✓</span>
+            &nbsp;⭐ 4.8
+          </div>
+        </div>
+        <span class="match-badge">MATCH ✓</span>
+      </div>
+      <div class="match-body">
+        <div class="match-body-side">
+          <div class="match-body-label">Mereka punya:</div>
+          <div class="match-body-pc">Karina aespa<br>Drama ver. MINT</div>
+        </div>
+        <span class="match-arrow">⇄</span>
+        <div class="match-body-side" style="text-align:right">
+          <div class="match-body-label">Mereka cari:</div>
+          <div class="match-body-pc highlight">Jimin BTS<br>Soundwave ver.</div>
+        </div>
+      </div>
+      <div class="match-actions">
+        <button class="btn-video-condi" onclick="openVideoCondiModal('karina')">🎥 Video Condi</button>
+        <button class="btn-start-wtt" onclick="startWtt('@aespa.fan.id', 'AF', 'grad-karina')">Mulai WTT 🔄</button>
+      </div>
+    </div>
+
+    <div class="match-card">
+      <div class="match-card-header">
+        <div class="match-avatar grad-profile2">KT</div>
+        <div class="match-user-info">
+          <div class="match-username">@kpop.treasures</div>
+          <div class="match-meta">
+            <span class="badge-trusted">Trusted ⭐</span>
+            &nbsp;⭐ 4.9
+          </div>
+        </div>
+        <span class="match-badge">MATCH ✓</span>
+      </div>
+      <div class="match-body">
+        <div class="match-body-side">
+          <div class="match-body-label">Mereka punya:</div>
+          <div class="match-body-pc">Karina aespa<br>Ktown ver. NM</div>
+        </div>
+        <span class="match-arrow">⇄</span>
+        <div class="match-body-side" style="text-align:right">
+          <div class="match-body-label">Mereka cari:</div>
+          <div class="match-body-pc highlight">Jimin BTS<br>Soundwave ver.</div>
+        </div>
+      </div>
+      <div class="match-actions">
+        <button class="btn-video-condi" onclick="openVideoCondiModal('karina')">🎥 Video Condi</button>
+        <button class="btn-start-wtt" onclick="startWtt('@kpop.treasures', 'KT', 'grad-profile2')">Mulai WTT 🔄</button>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-title">ℹ️ Cara Kerja WTT</span>
+        <span class="accordion-icon">▼</span>
+      </button>
+      <div class="accordion-body">
+        <div class="how-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Daftar WTT Profile — isi PC yang kamu punya dan PC yang kamu cari</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Sistem K-Kolekt otomatis carikan match yang pas untukmu</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Sepakat → Kedua pihak setor dana jaminan ke mutual escrow</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">4</div>
+          <div class="step-text">Kirim bersamaan → Konfirmasi terima → Dana jaminan kembali penuh ✓</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end layar-wtt -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 5A: WTT PROSES (status mutual escrow) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-wtt-proses">
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('layar-wtt')">‹</button>
+      <div class="title">Proses WTT</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:16px">
+      <div class="wtt-proses-partner-card">
+        <div class="match-avatar grad-karina" id="wtt-proses-avatar" style="width:48px;height:48px;font-size:18px">AF</div>
+        <div>
+          <div class="seller-username" id="wtt-proses-username">@aespa.fan.id</div>
+          <div class="seller-meta">Partner pertukaran kamu</div>
+        </div>
+      </div>
+
+      <div class="wtt-proses-steps" id="wtt-proses-steps"></div>
+
+      <button class="btn-primary-full" id="wtt-proses-action-btn" style="margin-top:20px" onclick="advanceWttStep()">Setor Dana Jaminan</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 5B: EDIT WTT PROFILE -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-edit-wtt">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Edit WTT Profile</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="auth-body" style="padding-top:20px">
+      <div class="form-group">
+        <label class="form-label">PC yang kamu punya</label>
+        <input type="text" class="form-input" id="edit-wtt-have" value="Jimin BTS - Soundwave ver.">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kondisi PC kamu</label>
+        <input type="text" class="form-input" id="edit-wtt-cond" value="MINT">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PC yang kamu cari</label>
+        <input type="text" class="form-input" id="edit-wtt-want" value="Karina aespa - Drama ver.">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kondisi minimum yang diterima</label>
+        <input type="text" class="form-input" id="edit-wtt-min" value="Any condition">
+      </div>
+      <button class="btn-primary-full" onclick="saveWttProfile()">Simpan Perubahan</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6: PROFIL (Buyer) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-profil">
+
+    <div class="profile-cover">
+      <button class="profile-settings" onclick="showScreen('layar-settings')" style="right:16px;left:auto">⚙️</button>
+      <div class="profile-avatar" id="my-profile-avatar">NA</div>
+    </div>
+
+    <div class="profile-info">
+      <div class="profile-name" id="my-profile-name">Najwa Febrianti</div>
+      <div class="profile-username" id="my-profile-username">@najwa.kolekt</div>
+      <span class="profile-active-pill" id="my-profile-role-pill">🛍️ Buyer</span>
+    </div>
+
+    <div class="view-mode-toggle-wrap" id="view-mode-toggle-wrap" style="display:none">
+      <div class="view-mode-toggle">
+        <button class="view-mode-btn active" id="view-mode-btn-buyer" onclick="setViewMode('buyer')">🛍️ Tampilan Buyer</button>
+        <button class="view-mode-btn" id="view-mode-btn-seller" onclick="setViewMode('seller')">🏪 Tampilan Seller</button>
+      </div>
+    </div>
+
+    <div class="profile-menu-grid">
+      <div class="profile-menu-item" onclick="showScreen('layar-favorit')">
+        <span class="profile-menu-icon">❤️</span>
+        <span class="profile-menu-label">Favorit</span>
+      </div>
+      <div class="profile-menu-item" onclick="showScreen('layar-cart')">
+        <span class="profile-menu-icon">🛒</span>
+        <span class="profile-menu-label">Keranjang</span>
+      </div>
+      <div class="profile-menu-item" onclick="showScreen('layar-tracking')">
+        <span class="profile-menu-icon">📦</span>
+        <span class="profile-menu-label">Pesanan</span>
+      </div>
+      <div class="profile-menu-item" onclick="showScreen('layar-wtt')">
+        <span class="profile-menu-icon">🔄</span>
+        <span class="profile-menu-label">WTT Aktif</span>
+      </div>
+    </div>
+
+    <div class="settings-list" style="margin-top:8px">
+      <div class="settings-item" onclick="showScreen('layar-settings')">
+        <span class="settings-icon">👤</span>
+        <span class="settings-label">Edit Profil</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-riwayat')">
+        <span class="settings-icon">🧾</span>
+        <span class="settings-label">Riwayat Transaksi</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" id="become-seller-menu-item" style="display:none" onclick="becomeSellerFlow()">
+        <span class="settings-icon">🏪</span>
+        <span class="settings-label">Mulai Berjualan di K-Kolekt</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item danger" onclick="doLogout()">
+        <span class="settings-icon">🚪</span>
+        <span class="settings-label">Keluar</span>
+        <span class="settings-arrow">›</span>
+      </div>
+    </div>
+  </div><!-- end layar-profil -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6A: PROFIL SELLER (publik, dilihat buyer) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-seller-public">
+
+    <div class="profile-cover">
+      <button class="profile-back" onclick="goBack()">‹</button>
+      <div class="profile-avatar" id="seller-public-avatar">KC</div>
+    </div>
+
+    <div class="profile-info">
+      <div class="profile-name" id="seller-public-name">K.Collectibles.ID</div>
+      <div class="profile-username" id="seller-public-username">@k.collectibles.id</div>
+      <div><span class="profile-trusted-badge" id="seller-public-badge">Trusted Seller ⭐</span></div>
+      <span class="profile-active-pill">🟢 Aktif — Buka Orderan</span>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-value" id="seller-public-rating">4.9 ⭐</div>
+        <div class="stat-label">Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="seller-public-trx">87</div>
+        <div class="stat-label">Transaksi</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">Jun'24</div>
+        <div class="stat-label">Bergabung</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">&lt; 1 jam</div>
+        <div class="stat-label">Respon</div>
+      </div>
+    </div>
+
+    <button class="btn-chat-seller" onclick="openChat()">💬 Chat Seller</button>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-dijual')">Dijual</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-ulasan-all')">Ulasan</button>
+    </div>
+
+    <div class="tab-content active" id="tab-dijual">
+      <div class="seller-grid" id="seller-listing-grid"></div>
+    </div>
+
+    <div class="tab-content" id="tab-ulasan-all">
+      <div class="ulasan-pc-filter" id="ulasan-pc-filter"></div>
+      <div id="seller-reviews-list"></div>
+    </div>
+
+  </div><!-- end layar-seller-public -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6B: SETTINGS -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-settings">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Pengaturan</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="settings-list">
+      <div class="settings-item" onclick="showScreen('layar-edit-profil')">
+        <span class="settings-icon">👤</span>
+        <span class="settings-label">Edit Profil</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-kyc')">
+        <span class="settings-icon">🪪</span>
+        <span class="settings-label">Verifikasi Identitas (KYC)</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-rekening')">
+        <span class="settings-icon">🏦</span>
+        <span class="settings-label">Rekening Bank</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-setup-pin')">
+        <span class="settings-icon">🔐</span>
+        <span class="settings-label">Ubah PIN Pembayaran</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-hiatus')">
+        <span class="settings-icon">🟢</span>
+        <span class="settings-label">Status Hiatus</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-notif-settings')">
+        <span class="settings-icon">🔔</span>
+        <span class="settings-label">Notifikasi</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item" onclick="showScreen('layar-faq')">
+        <span class="settings-icon">❓</span>
+        <span class="settings-label">Bantuan & FAQ</span>
+        <span class="settings-arrow">›</span>
+      </div>
+      <div class="settings-item danger" onclick="doLogout()">
+        <span class="settings-icon">🚪</span>
+        <span class="settings-label">Keluar</span>
+        <span class="settings-arrow">›</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6C: EDIT PROFIL -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-edit-profil">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Edit Profil</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:20px;text-align:center">
+      <label class="edit-profil-avatar-wrap" for="edit-profil-photo-input">
+        <div class="profile-avatar" id="edit-profil-avatar-preview" style="position:static;transform:none;margin:0 auto">NA</div>
+        <span class="edit-profil-avatar-edit-badge">✏️</span>
+      </label>
+      <input type="file" id="edit-profil-photo-input" accept="image/*" style="display:none" onchange="handleProfilePhotoUpload(event)">
+      <div style="font-size:11.5px;color:#999;margin-top:8px;margin-bottom:20px">Tap foto untuk mengganti</div>
+
+      <div class="form-group" style="text-align:left">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" class="form-input" id="edit-profil-name">
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="edit-profil-email" disabled style="background:#F5F5F7;color:#999">
+        <div style="font-size:11px;color:#999;margin-top:6px">Email tidak dapat diubah. Hubungi CS jika perlu mengganti.</div>
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label class="form-label">Nomor HP</label>
+        <input type="tel" class="form-input" id="edit-profil-phone">
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label class="form-label">Bio Singkat</label>
+        <textarea class="form-textarea" id="edit-profil-bio" placeholder="Ceritakan tentang koleksimu, bias favorit, dll. (opsional)" style="min-height:70px"></textarea>
+      </div>
+
+      <button class="btn-primary-full" onclick="saveProfileEdit()">Simpan Perubahan</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6D: VERIFIKASI KYC -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-kyc">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Verifikasi Identitas</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:20px">
+
+      <div class="kyc-status-banner" id="kyc-status-banner">
+        <span class="kyc-status-icon" id="kyc-status-icon">⚠️</span>
+        <div>
+          <div class="kyc-status-title" id="kyc-status-title">Belum Terverifikasi</div>
+          <div class="kyc-status-desc" id="kyc-status-desc">Lengkapi verifikasi untuk membuka limit transaksi lebih tinggi</div>
+        </div>
+      </div>
+
+      <div id="kyc-form-section">
+        <div class="form-group">
+          <label class="form-label">Nomor KTP (NIK)</label>
+          <input type="text" class="form-input" id="kyc-nik" placeholder="16 digit NIK" maxlength="16" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Sesuai KTP</label>
+          <input type="text" class="form-input" id="kyc-name-ktp" placeholder="Sesuai dengan KTP">
+        </div>
+
+        <div class="form-label" style="margin-bottom:8px">Foto KTP</div>
+        <label class="photo-upload-box" id="kyc-ktp-upload-box" for="kyc-ktp-file" style="height:110px;margin-bottom:14px">
+          <span>🪪</span>
+          <span>Upload foto KTP yang jelas</span>
+        </label>
+        <input type="file" id="kyc-ktp-file" accept="image/*" style="display:none" onchange="handleKycFileUpload(event, 'ktp')">
+
+        <div class="form-label" style="margin-bottom:8px">Foto Selfie + KTP</div>
+        <label class="photo-upload-box" id="kyc-selfie-upload-box" for="kyc-selfie-file" style="height:110px">
+          <span>🤳</span>
+          <span>Upload selfie sambil pegang KTP</span>
+        </label>
+        <input type="file" id="kyc-selfie-file" accept="image/*" style="display:none" onchange="handleKycFileUpload(event, 'selfie')">
+
+        <button class="btn-primary-full" style="margin-top:20px" onclick="submitKyc()">Kirim Verifikasi</button>
+      </div>
+
+      <div id="kyc-pending-section" style="display:none;text-align:center;padding-top:20px">
+        <div style="font-size:48px;margin-bottom:14px">⏳</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:8px">Verifikasi Sedang Diproses</div>
+        <p style="font-size:12.5px;color:#999;line-height:1.6">Tim K-Kolekt akan memverifikasi datamu dalam 1x24 jam. Kamu akan mendapat notifikasi setelah selesai.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6E: REKENING BANK -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-rekening">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Rekening Bank</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:16px">
+      <div id="rekening-list"></div>
+
+      <div class="rekening-empty" id="rekening-empty" style="display:none">
+        <div style="font-size:36px;margin-bottom:10px">🏦</div>
+        <div style="font-size:13.5px;font-weight:600;margin-bottom:4px">Belum ada rekening tersimpan</div>
+        <div style="font-size:11.5px;color:#999">Tambahkan rekening untuk menerima dana penjualan</div>
+      </div>
+
+      <button class="btn-secondary-full" style="margin-top:16px" onclick="showScreen('layar-add-rekening')">+ Tambah Rekening Baru</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6F: TAMBAH REKENING -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-add-rekening">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Tambah Rekening</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:20px">
+      <div class="form-group">
+        <label class="form-label">Pilih Bank</label>
+        <select class="form-input" id="add-rekening-bank">
+          <option value="">Pilih bank</option>
+          <option>Bank BCA</option>
+          <option>Bank Mandiri</option>
+          <option>Bank BNI</option>
+          <option>Bank BRI</option>
+          <option>Bank Permata</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nomor Rekening</label>
+        <input type="text" class="form-input" id="add-rekening-number" placeholder="Masukkan nomor rekening" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nama Pemilik Rekening</label>
+        <input type="text" class="form-input" id="add-rekening-name" placeholder="Sesuai buku tabungan">
+      </div>
+      <button class="btn-primary-full" onclick="saveRekening()">Simpan Rekening</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6G: STATUS HIATUS -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-hiatus">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Status Hiatus</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:16px">
+
+      <div class="hiatus-current-card" id="hiatus-current-card">
+        <span class="hiatus-current-dot" id="hiatus-current-dot">🟢</span>
+        <div>
+          <div class="hiatus-current-title" id="hiatus-current-title">Status Saat Ini: Aktif</div>
+          <div class="hiatus-current-desc" id="hiatus-current-desc">Listing kamu tayang normal dan bisa menerima order baru</div>
+        </div>
+      </div>
+
+      <div class="form-label" style="margin:18px 0 10px">Ubah Status</div>
+
+      <div class="hiatus-option-card" onclick="selectHiatusOption('aktif', this)" data-status="aktif">
+        <span class="hiatus-option-icon">🟢</span>
+        <div class="hiatus-option-info">
+          <div class="hiatus-option-title">Aktif</div>
+          <div class="hiatus-option-desc">Semua listing tayang normal, order diproses seperti biasa</div>
+        </div>
+      </div>
+      <div class="hiatus-option-card" onclick="selectHiatusOption('slow', this)" data-status="slow">
+        <span class="hiatus-option-icon">🟡</span>
+        <div class="hiatus-option-info">
+          <div class="hiatus-option-title">Slow Response</div>
+          <div class="hiatus-option-desc">Listing tayang dengan label "Slow Response", masih bisa dipesan</div>
+        </div>
+      </div>
+      <div class="hiatus-option-card" onclick="selectHiatusOption('hiatus', this)" data-status="hiatus">
+        <span class="hiatus-option-icon">🔴</span>
+        <div class="hiatus-option-info">
+          <div class="hiatus-option-title">Hiatus</div>
+          <div class="hiatus-option-desc">Semua listing disembunyikan, tidak bisa menerima order baru</div>
+        </div>
+      </div>
+
+      <button class="btn-primary-full" style="margin-top:20px" onclick="saveHiatusStatus()">Simpan Status</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6H: PENGATURAN NOTIFIKASI -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-notif-settings">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Pengaturan Notifikasi</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:10px">
+      <div class="notif-setting-row">
+        <div>
+          <div class="notif-setting-title">Price Alert</div>
+          <div class="notif-setting-desc">Pemberitahuan saat harga PC favorit berubah</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" checked onchange="showToast(this.checked ? 'Price Alert diaktifkan' : 'Price Alert dimatikan')"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="notif-setting-row">
+        <div>
+          <div class="notif-setting-title">Match WTT</div>
+          <div class="notif-setting-desc">Pemberitahuan saat ada partner tukar yang cocok</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" checked onchange="showToast(this.checked ? 'Notifikasi WTT diaktifkan' : 'Notifikasi WTT dimatikan')"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="notif-setting-row">
+        <div>
+          <div class="notif-setting-title">Pesan Chat</div>
+          <div class="notif-setting-desc">Pemberitahuan saat ada pesan baru dari seller/buyer</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" checked onchange="showToast(this.checked ? 'Notifikasi chat diaktifkan' : 'Notifikasi chat dimatikan')"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="notif-setting-row">
+        <div>
+          <div class="notif-setting-title">Status Order</div>
+          <div class="notif-setting-desc">Pemberitahuan update pengiriman & pembayaran</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" checked onchange="showToast(this.checked ? 'Notifikasi order diaktifkan' : 'Notifikasi order dimatikan')"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="notif-setting-row">
+        <div>
+          <div class="notif-setting-title">Promo & Info K-Kolekt</div>
+          <div class="notif-setting-desc">Info campaign, diskon, dan pembaruan fitur</div>
+        </div>
+        <label class="toggle-switch"><input type="checkbox" onchange="showToast(this.checked ? 'Promo diaktifkan' : 'Promo dimatikan')"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6I: BANTUAN & FAQ -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-faq">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Bantuan & FAQ</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:10px">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Bagaimana cara kerja Escrow di K-Kolekt?</span>
+          <span class="accordion-icon">▼</span>
+        </button>
+        <div class="faq-answer">Dana pembayaranmu disimpan aman oleh K-Kolekt dan baru diteruskan ke seller setelah kamu konfirmasi barang diterima dengan baik. Jika ada masalah, kamu bisa ajukan komplain sebelum dana cair.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Apa itu Video Condi Watermark?</span>
+          <span class="accordion-icon">▼</span>
+        </button>
+        <div class="faq-answer">Setiap seller wajib merekam video kondisi PC langsung dari kamera aplikasi (tidak bisa upload dari galeri). Video ini otomatis diberi watermark username, tanggal, dan kode listing sebagai bukti keaslian.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Bagaimana proses WTT (tukar PC)?</span>
+          <span class="accordion-icon">▼</span>
+        </button>
+        <div class="faq-answer">Setelah sistem menemukan match, kedua pihak setor dana jaminan ke escrow, lalu kirim PC bersamaan. Setelah keduanya konfirmasi terima, dana jaminan dikembalikan penuh ke masing-masing pihak.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Bagaimana jika PC yang saya terima tidak sesuai?</span>
+          <span class="accordion-icon">▼</span>
+        </button>
+        <div class="faq-answer">Kamu punya waktu 72 jam setelah paket diterima untuk mengajukan klaim dengan bukti foto/video. Tim K-Kolekt akan menginvestigasi dan memutuskan refund jika klaim valid.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Berapa biaya komisi K-Kolekt?</span>
+          <span class="accordion-icon">▼</span>
+        </button>
+        <div class="faq-answer">Komisi bervariasi 3-5% tergantung level seller. Trusted Seller mendapat komisi lebih rendah (3%) sebagai reward atas reputasi baik mereka.</div>
+      </div>
+
+      <div class="faq-contact-box">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">Masih ada pertanyaan?</div>
+        <div style="font-size:12px;color:#666;margin-bottom:12px">Tim CS kami siap membantu 24/7</div>
+        <button class="btn-secondary-full" onclick="showToast('Membuka live chat CS K-Kolekt...')">💬 Hubungi CS K-Kolekt</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 7: SELLER DASHBOARD -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-seller-dashboard">
+
+    <div class="seller-header">
+      <div class="seller-header-top">
+        <div>
+          <div class="seller-header-greeting">Halo, <span id="seller-dash-name">Seller</span> 👋</div>
+          <div class="seller-header-sub">Kelola toko K-Kolekt kamu</div>
+        </div>
+        <button class="icon-btn" onclick="openNotifPanel()">
+          🔔
+          <span class="notif-dot" id="seller-notif-dot">2</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="seller-stats-grid">
+      <div class="seller-stat-card">
+        <div class="seller-stat-icon">💰</div>
+        <div class="seller-stat-value" id="seller-stat-revenue">Rp 0</div>
+        <div class="seller-stat-label">Total Penjualan</div>
+      </div>
+      <div class="seller-stat-card">
+        <div class="seller-stat-icon">🏷️</div>
+        <div class="seller-stat-value" id="seller-stat-listing">0</div>
+        <div class="seller-stat-label">Listing Aktif</div>
+      </div>
+      <div class="seller-stat-card">
+        <div class="seller-stat-icon">📦</div>
+        <div class="seller-stat-value" id="seller-stat-orders">0</div>
+        <div class="seller-stat-label">Order Masuk</div>
+      </div>
+      <div class="seller-stat-card">
+        <div class="seller-stat-icon">⭐</div>
+        <div class="seller-stat-value" id="seller-stat-rating">5.0</div>
+        <div class="seller-stat-label">Rating Toko</div>
+      </div>
+    </div>
+
+    <div class="seller-quick-actions">
+      <button class="seller-quick-btn primary" onclick="openListingForm(null)">
+        <span>➕</span> Tambah Listing PC
+      </button>
+      <button class="seller-quick-btn" onclick="showScreen('layar-seller-orders')">
+        <span>📋</span> Kelola Order
+      </button>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title">📦 Order Terbaru</span>
+      <span class="see-all" onclick="showScreen('layar-seller-orders')">Lihat Semua →</span>
+    </div>
+    <div id="seller-dash-recent-orders"></div>
+
+    <div class="section-header">
+      <span class="section-title">🏷️ Listing Kamu</span>
+      <span class="see-all" onclick="showScreen('layar-seller-listings')">Kelola →</span>
+    </div>
+    <div class="pc-grid" id="seller-dash-listing-grid" style="margin-bottom:20px"></div>
+
+  </div><!-- end layar-seller-dashboard -->
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 7A: KELOLA ORDER (SELLER) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-seller-orders">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Kelola Order</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="seller-order-tabs">
+      <button class="seller-order-tab active" data-status="baru" onclick="filterSellerOrders('baru', this)">Baru</button>
+      <button class="seller-order-tab" data-status="diproses" onclick="filterSellerOrders('diproses', this)">Diproses</button>
+      <button class="seller-order-tab" data-status="dikirim" onclick="filterSellerOrders('dikirim', this)">Dikirim</button>
+      <button class="seller-order-tab" data-status="selesai" onclick="filterSellerOrders('selesai', this)">Selesai</button>
+    </div>
+
+    <div id="seller-orders-list" style="padding-top:8px"></div>
+    <div class="search-empty" id="seller-orders-empty" style="display:none">
+      <div class="search-empty-icon">📭</div>
+      <div class="search-empty-title">Belum ada order</div>
+      <div class="search-empty-desc">Order dengan status ini akan muncul di sini</div>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 7B: KELOLA LISTING (SELLER) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-seller-listings">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Listing Saya</div>
+      <button class="header-add-btn" onclick="openListingForm(null)">➕</button>
+    </div>
+
+    <div id="seller-listings-list" style="padding:14px 16px"></div>
+    <div class="search-empty" id="seller-listings-empty" style="display:none">
+      <div class="search-empty-icon">🏷️</div>
+      <div class="search-empty-title">Belum ada listing</div>
+      <div class="search-empty-desc">Yuk tambahkan photocard pertamamu untuk dijual</div>
+      <button class="btn-secondary-full" style="margin-top:18px;max-width:240px" onclick="openListingForm(null)">+ Tambah Listing</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 7C: FORM TAMBAH / EDIT LISTING -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-listing-form">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title" id="listing-form-title">Tambah Listing PC</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="auth-body" style="padding-top:18px">
+
+      <!-- Upload foto: file ATAU URL -->
+      <div class="form-label" style="margin-bottom:8px">Foto Photocard</div>
+      <div class="photo-upload-tabs">
+        <button class="photo-upload-tab active" onclick="setPhotoUploadMode('file', this)">📁 Upload File</button>
+        <button class="photo-upload-tab" onclick="setPhotoUploadMode('url', this)">🔗 Pakai URL</button>
+      </div>
+
+      <div id="photo-upload-file-panel">
+        <label class="photo-upload-box" id="photo-upload-box" for="listing-photo-file">
+          <span id="photo-upload-box-icon">📷</span>
+          <span id="photo-upload-box-text">Tap untuk pilih foto dari perangkat</span>
+        </label>
+        <input type="file" id="listing-photo-file" accept="image/*" style="display:none" onchange="handlePhotoFileUpload(event)">
+      </div>
+
+      <div id="photo-upload-url-panel" style="display:none">
+        <div class="form-group">
+          <input type="text" class="form-input" id="listing-photo-url" placeholder="https://contoh.com/foto-pc.jpg" oninput="handlePhotoUrlInput()">
+        </div>
+        <div class="photo-url-preview-box" id="photo-url-preview-box" style="display:none">
+          <img id="photo-url-preview-img" src="" alt="Preview foto">
+        </div>
+      </div>
+
+      <div class="form-error" id="listing-photo-error"></div>
+
+      <!-- Database K-Pop hirarkis -->
+      <div class="form-group" style="margin-top:18px">
+        <label class="form-label">Grup</label>
+        <input type="text" class="form-input" id="listing-grup" placeholder="contoh: SEVENTEEN, BTS, aespa">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Member</label>
+        <input type="text" class="form-input" id="listing-member" placeholder="contoh: Mingyu, Jimin, Karina">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Album</label>
+        <input type="text" class="form-input" id="listing-album" placeholder="contoh: 17 IS RIGHT HERE">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Versi Benefit</label>
+        <select class="form-input" id="listing-versi">
+          <option value="">Pilih versi benefit</option>
+          <option>Soundwave ver.</option>
+          <option>Ktown4u ver.</option>
+          <option>Yes24 ver.</option>
+          <option>Weverse Shop ver.</option>
+          <option>Web General (WG) ver.</option>
+          <option>Aladin ver.</option>
+          <option>Target (US) ver.</option>
+          <option>HMV (UK) ver.</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kondisi</label>
+        <div class="kondisi-select-row" id="kondisi-select-row">
+          <button type="button" class="kondisi-chip" data-val="MINT" data-color="#10B981" onclick="selectKondisi(this)">Mint</button>
+          <button type="button" class="kondisi-chip" data-val="NM" data-color="#3B82F6" onclick="selectKondisi(this)">Near Mint</button>
+          <button type="button" class="kondisi-chip" data-val="EX" data-color="#8B5CF6" onclick="selectKondisi(this)">Excellent</button>
+          <button type="button" class="kondisi-chip" data-val="VG" data-color="#F59E0B" onclick="selectKondisi(this)">Very Good</button>
+          <button type="button" class="kondisi-chip" data-val="GOOD" data-color="#F59E0B" onclick="selectKondisi(this)">Good</button>
+          <button type="button" class="kondisi-chip" data-val="POOR" data-color="#EF4444" onclick="selectKondisi(this)">Poor</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Harga (Rp)</label>
+        <input type="number" class="form-input" id="listing-harga" placeholder="contoh: 150000">
+      </div>
+
+      <!-- Video Condi checklist -->
+      <div class="video-condi-box">
+        <div class="video-condi-box-title">🎥 Video Condi Watermark</div>
+        <div class="video-condi-checklist">
+          <label class="video-condi-check-item">
+            <input type="checkbox" id="vc-depan" onchange="updateVideoCondiProgress()">
+            <span>Rekam sisi depan PC (min. 10 detik)</span>
+          </label>
+          <label class="video-condi-check-item">
+            <input type="checkbox" id="vc-belakang" onchange="updateVideoCondiProgress()">
+            <span>Rekam sisi belakang PC (min. 10 detik)</span>
+          </label>
+          <label class="video-condi-check-item">
+            <input type="checkbox" id="vc-watermark" onchange="updateVideoCondiProgress()">
+            <span>Watermark otomatis (username, tanggal, kode listing)</span>
+          </label>
+        </div>
+        <div class="video-condi-progress-bar"><div class="video-condi-progress-fill" id="vc-progress-fill"></div></div>
+        <div class="video-condi-progress-label" id="vc-progress-label">0 dari 3 langkah selesai</div>
+      </div>
+
+      <button class="btn-primary-full" style="margin-top:20px" id="btn-save-listing" onclick="saveListing()">Simpan Listing</button>
+      <button class="btn-secondary-full" style="margin-top:10px;border-color:var(--danger);color:var(--danger)" id="btn-delete-listing" onclick="deleteListingConfirm()" style="display:none">Hapus Listing</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- LAYAR 7D: DETAIL ORDER (SELLER) -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-seller-order-detail">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Detail Order</div>
+      <div class="title-space"></div>
+    </div>
+    <div class="auth-body" style="padding-top:14px" id="seller-order-detail-body"></div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LAYAR 6J: RIWAYAT TRANSAKSI -->
+  <!-- ============================================ -->
+  <div class="screen" id="layar-riwayat">
+    <div class="page-header">
+      <button class="back-btn" onclick="goBack()">‹</button>
+      <div class="title">Riwayat Transaksi</div>
+      <div class="title-space"></div>
+    </div>
+
+    <div class="riwayat-filter-row">
+      <button class="chip active" data-filter="semua" onclick="filterRiwayat('semua', this)">Semua</button>
+      <button class="chip" data-filter="beli" onclick="filterRiwayat('beli', this)">Pembelian</button>
+      <button class="chip" data-filter="wtt" onclick="filterRiwayat('wtt', this)">WTT</button>
+    </div>
+
+    <div id="riwayat-list" style="padding:4px 16px 20px"></div>
+    <div class="search-empty" id="riwayat-empty" style="display:none">
+      <div class="search-empty-icon">🧾</div>
+      <div class="search-empty-title">Belum ada transaksi</div>
+      <div class="search-empty-desc">Riwayat pembelian dan WTT kamu akan muncul di sini</div>
+    </div>
+  </div>
+
+  </div><!-- end main-content -->
+  </div><!-- end shell-body -->
+
+  <!-- ============================================ -->
+  <!-- MODAL: VIDEO CONDI PLAYER -->
+  <!-- ============================================ -->
+  <div class="overlay-panel" id="video-condi-modal">
+    <div class="overlay-backdrop" onclick="closeVideoCondiModal()"></div>
+    <div class="video-modal-box">
+      <button class="video-modal-close" onclick="closeVideoCondiModal()">✕</button>
+      <div class="video-modal-player">
+        <div class="video-modal-playing-anim">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="video-modal-label">▶️ Memutar Video Kondisi</div>
+        <div class="video-modal-watermark" id="video-modal-watermark">@seller • tanggal • #KODE</div>
+      </div>
+      <div class="video-modal-info">
+        <div class="video-modal-pc-name" id="video-modal-pc-name">Nama PC</div>
+        <div class="video-modal-verified">✓ Video terverifikasi dengan watermark anti-pemalsuan K-Kolekt</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end app-shell -->
+
+<script src="product-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
